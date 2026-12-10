@@ -9,6 +9,7 @@ import { importStandard, removeEdition, useStandardsLibrary, type EditionStatus 
 const FAMILIES = [
   { code: 'ISO/IEC 27001', name: 'Information security management' },
   { code: 'ISO 9001', name: 'Quality management' },
+  { code: 'ISO/IEC 42001', name: 'Artificial intelligence management systems' },
   { code: 'ISO 14001', name: 'Environmental management' },
   { code: 'ISO 45001', name: 'Occupational health and safety' },
   { code: 'ISO/IEC 27701', name: 'Privacy information management' },
@@ -187,7 +188,7 @@ export default function Standards() {
     <>
       <PageTitle
         title="Standards library"
-        subtitle="Browse supported ISO standards, editions and knowledge-base readiness."
+        subtitle="Browse the ISO standard editions registered in this local library."
       />
 
       {notice && <p className="success-message" role="status">{notice}</p>}
@@ -225,7 +226,7 @@ export default function Standards() {
                   </div>
                   <div className="actions">
                     <Badge tone={ed.kb === 'ready' ? 'success' : 'warning'}>
-                      {ed.kb === 'ready' ? 'Ready' : 'Unavailable'}
+                      {ed.kb === 'ready' ? 'Imported locally' : 'Not imported'}
                     </Badge>
                     {canImport && (
                       <button
@@ -357,7 +358,7 @@ export default function Standards() {
         )}
 
         <div className="info-box">
-          <Database size={17} /> Imported editions become available in audit configuration. Editions not imported remain
+          <Database size={17} /> Registered editions become selectable in audit configuration. Editions not imported remain
           unavailable for selection. In this local build the file name is recorded; the file is not processed until the
           backend knowledge-base service is connected.
         </div>

@@ -2,37 +2,20 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, FileText, Plus, Trash2, X } from 'lucide-react';
 import { Badge, Card, SectionHeading } from '../../../components/ui';
+import { workspace, type PolicyRecord } from '../../../services/workspaceStore';
 
 export type PolicyStatus = 'Approved' | 'Review due';
 
-export interface PolicyItem {
-  id: string;
-  name: string;
-  owner: string;
-  lastReviewed: string;
-  status: PolicyStatus;
-}
-
-const STORAGE_KEY = 'iso_audit_org_policies_v1';
-
-function loadPoliciesFromStorage(): PolicyItem[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
+export type PolicyItem = PolicyRecord;
 
 interface PoliciesSectionProps {
   canEdit: boolean;
 }
 
 export default function PoliciesSection({ canEdit }: PoliciesSectionProps) {
-  const [policies, setPolicies] = useState<PolicyItem[]>(loadPoliciesFromStorage);
+  const [policies, setPolicies] = useState<PolicyItem[]>(() => workspace.get().policies);
+
+  useEffect(() => { const refresh = () => setPolicies(workspace.get().policies); refresh(); return workspace.subscribe(refresh); }, []);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState('');
   const [owner, setOwner] = useState('');
@@ -40,13 +23,7 @@ export default function PoliciesSection({ canEdit }: PoliciesSectionProps) {
   const [status, setStatus] = useState<PolicyStatus>('Approved');
   const [pendingRemoval, setPendingRemoval] = useState<PolicyItem | null>(null);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(policies));
-    } catch {
-      // Ignore storage quota or private-mode write errors
-    }
-  }, [policies]);
+
 
   useEffect(() => {
     if (!pendingRemoval) return;
@@ -80,14 +57,14 @@ export default function PoliciesSection({ canEdit }: PoliciesSectionProps) {
       status,
     };
 
-    setPolicies((prev) => [newPolicy, ...prev]);
+    workspace.savePolicy(newPolicy);
     resetForm();
     setShowForm(false);
   };
 
   const handleConfirmRemove = () => {
     if (!pendingRemoval) return;
-    setPolicies((prev) => prev.filter((item) => item.id !== pendingRemoval.id));
+    workspace.removePolicy(pendingRemoval.id);
     setPendingRemoval(null);
   };
 

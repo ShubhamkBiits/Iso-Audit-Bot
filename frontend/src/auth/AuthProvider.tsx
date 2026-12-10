@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { adminPermissions, viewerPermissions, type Permission } from './permissions';
+import { adminPermissions, auditorPermissions, viewerPermissions, type Permission } from './permissions';
 
 export type Role = 'admin' | 'auditor' | 'viewer';
 
@@ -90,7 +90,7 @@ const INVITE_NOTICES_KEY = 'iso_audit_targeted_invites_v2';
 
 // Optional overrides from .env (VITE_ORG_NAME, VITE_ADMIN_NAME, VITE_ADMIN_EMAIL, VITE_ADMIN_PASSWORD).
 const env = import.meta.env as Record<string, string | undefined>;
-const DEFAULT_ORG_NAME = env.VITE_ORG_NAME || 'Biits Technologies';
+const DEFAULT_ORG_NAME = env.VITE_ORG_NAME || '';
 
 // Accounts that earlier builds seeded as demo users. They are dropped from local storage on load.
 const LEGACY_DEMO_EMAILS = [
@@ -103,6 +103,7 @@ const LEGACY_DEMO_EMAILS = [
 
 function getPermissionsForRole(role: Role): Permission[] {
   if (role === 'admin') return adminPermissions;
+  if (role === 'auditor') return auditorPermissions;
   return viewerPermissions;
 }
 

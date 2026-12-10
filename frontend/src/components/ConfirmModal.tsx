@@ -1,174 +1,101 @@
-import { useEffect } from 'react';
-import { AlertTriangle, Trash2, X } from 'lucide-react';
 
-interface ConfirmModalProps {
-  open: boolean;
-  title: string;
-  description: string;
-  detail?: string;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  variant?: 'danger' | 'primary';
-  onConfirm: () => void;
-  onCancel: () => void;
+import { useEffect } from 'react'
+import { AlertTriangle, X, Trash2 } from 'lucide-react'
+import '../styles/common/ConfirmDialog.css'
+
+type ConfirmDialogProps = {
+  open: boolean
+  title?: string
+  message: string
+  confirmText?: string
+  cancelText?: string
+  onConfirm: () => void
+  onCancel: () => void
+  loading?: boolean
 }
 
-export function ConfirmModal({
+export default function ConfirmDialog({
   open,
-  title,
-  description,
-  detail,
-  confirmLabel = 'Remove',
-  cancelLabel = 'Cancel',
-  variant = 'danger',
+  title = 'Confirm deletion',
+  message,
+  confirmText = 'Delete',
+  cancelText = 'Cancel',
   onConfirm,
   onCancel,
-}: ConfirmModalProps) {
+  loading = false,
+}: ConfirmDialogProps) {
   useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCancel();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, onCancel]);
+    if (!open) return
 
-  if (!open) return null;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !loading) {
+        onCancel()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [open, loading, onCancel])
+
+  if (!open) return null
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirm-modal-title"
-      onClick={onCancel}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 1000,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-        backgroundColor: 'rgba(15, 23, 42, 0.5)',
-        backdropFilter: 'blur(3px)',
+      className="confirm-overlay"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !loading) {
+          onCancel()
+        }
       }}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 440,
-          borderRadius: 14,
-          backgroundColor: 'var(--surface, #ffffff)',
-          color: 'var(--text-primary, #0f172a)',
-          border: '1px solid var(--border, #e2e8f0)',
-          boxShadow: '0 20px 40px -12px rgba(15, 23, 42, 0.25)',
-          padding: 22,
-        }}
+        className="confirm-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+        aria-describedby="confirm-message"
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 12,
-          }}
+        <button
+          className="confirm-close"
+          onClick={onCancel}
+          disabled={loading}
+          aria-label="Close dialog"
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: 10,
-                display: 'grid',
-                placeItems: 'center',
-                flexShrink: 0,
-                backgroundColor:
-                  variant === 'danger'
-                    ? 'rgba(220, 38, 38, 0.1)'
-                    : 'rgba(59, 130, 246, 0.1)',
-                color: variant === 'danger' ? '#dc2626' : '#2563eb',
-              }}
-            >
-              <AlertTriangle size={19} />
-            </div>
-            <div>
-              <h3
-                id="confirm-modal-title"
-                style={{ margin: 0, fontSize: 16, fontWeight: 600 }}
-              >
-                {title}
-              </h3>
-              <p
-                style={{
-                  margin: '4px 0 0',
-                  fontSize: 13.5,
-                  color: 'var(--text-secondary, #475569)',
-                  lineHeight: 1.45,
-                }}
-              >
-                {description}
-              </p>
-            </div>
-          </div>
+          <X size={19} />
+        </button>
 
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Close dialog"
-            onClick={onCancel}
-          >
-            <X size={16} />
-          </button>
+        <div className="confirm-icon">
+          <AlertTriangle size={25} />
         </div>
 
-        {detail && (
-          <div
-            style={{
-              marginTop: 14,
-              padding: '10px 12px',
-              borderRadius: 8,
-              fontSize: 12.5,
-              backgroundColor: 'var(--surface-muted, #f8fafc)',
-              border: '1px solid var(--border, #e2e8f0)',
-              color: 'var(--text-secondary, #475569)',
-            }}
-          >
-            {detail}
-          </div>
-        )}
+        <h2 id="confirm-title">{title}</h2>
 
-        <div
-          className="actions"
-          style={{
-            marginTop: 20,
-            display: 'flex',
-            justifyContent: 'flex-end',
-            gap: 8,
-          }}
-        >
-          <button type="button" className="btn secondary" onClick={onCancel}>
-            {cancelLabel}
-          </button>
+        <p id="confirm-message">{message}</p>
+
+        <div className="confirm-actions">
           <button
-            type="button"
-            className="btn primary"
-            onClick={onConfirm}
-            style={
-              variant === 'danger'
-                ? {
-                    backgroundColor: '#dc2626',
-                    borderColor: '#dc2626',
-                    color: '#ffffff',
-                  }
-                : undefined
-            }
+            className="confirm-cancel"
+            onClick={onCancel}
+            disabled={loading}
           >
-            <Trash2 size={14} />
-            <span>{confirmLabel}</span>
+            {cancelText}
+          </button>
+
+          <button
+            className="confirm-delete"
+            onClick={onConfirm}
+            disabled={loading}
+          >
+            <Trash2 size={16} />
+            {loading ? 'Deleting...' : confirmText}
           </button>
         </div>
       </div>
     </div>
-  );
+  )
 }

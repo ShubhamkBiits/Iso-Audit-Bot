@@ -1,24 +1,32 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter } from 'react-router-dom';
-import App from './app/App';
-import { AuthProvider } from './auth/AuthProvider';
-import './styles/global.css';
-// import './styles/tokens.css'
-// import './styles/components.css'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { BrowserRouter } from 'react-router-dom'
 
-const queryClient = new QueryClient(
-    {
-        defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } }
-    });
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode>
+import App from './app/App'
+import { AuthProvider } from './auth/AuthProvider'
+
+import './styles/global.css'
+import './styles/theme/Theme.css'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+})
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-            <AuthProvider>
-                <App />
-            </AuthProvider>
-        </BrowserRouter>
+      <BrowserRouter>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </BrowserRouter>
     </QueryClientProvider>
-</React.StrictMode>
-);
+  </React.StrictMode>,
+)

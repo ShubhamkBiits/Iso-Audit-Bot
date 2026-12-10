@@ -1,0 +1,149 @@
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  animation: confirmFadeIn 0.18s ease-out;
+}
+
+.confirm-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px;
+  border: 1px solid var(--line, #d5e0eb);
+  border-radius: 18px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #102a43);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+  animation: confirmSlideIn 0.22s ease-out;
+}
+
+.confirm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted, #667b90);
+  cursor: pointer;
+}
+
+.confirm-close:hover {
+  background: var(--bg, #edf3f9);
+  color: var(--text, #102a43);
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: rgba(217, 45, 32, 0.10);
+  color: #d92d20;
+}
+
+.confirm-dialog h2 {
+  margin: 0 35px 10px 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text, #102a43);
+}
+
+.confirm-dialog p {
+  margin: 0;
+  color: var(--muted, #667b90);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.confirm-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.confirm-cancel {
+  border: 1px solid var(--line, #d5e0eb);
+  background: var(--surface, #fff);
+  color: var(--text, #102a43);
+}
+
+.confirm-cancel:hover {
+  background: var(--bg, #edf3f9);
+}
+
+.confirm-delete {
+  border: 1px solid #d92d20;
+  background: #d92d20;
+  color: #fff;
+}
+
+.confirm-delete:hover {
+  background: #b42318;
+  border-color: #b42318;
+}
+
+.confirm-actions button:disabled,
+.confirm-close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes confirmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes confirmSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .confirm-dialog {
+    padding: 24px 20px;
+  }
+
+  .confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm-actions button {
+    width: 100%;
+  }
+}

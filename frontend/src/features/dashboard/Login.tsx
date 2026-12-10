@@ -43,7 +43,7 @@ export default function Login() {
     // Sign-up fields
     const [fullName, setFullName] = useState('');
     const [signupEmail, setSignupEmail] = useState('');
-    const [organisation, setOrganisation] = useState('Biits Technologies');
+    const [organisation, setOrganisation] = useState('');
     const [signupRole, setSignupRole] = useState<Role>('viewer');
     const [signupPassword, setSignupPassword] = useState('');
 

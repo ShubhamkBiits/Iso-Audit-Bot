@@ -81,7 +81,7 @@ export default function Users() {
         memberRole: Role;
         tempPassword: string;
     }) => {
-        const orgName = user?.organisation || 'Biits Technologies';
+        const orgName = user?.organisation || 'your organisation';
         if (!MAIL_API_BASE) {
             return {
                 ok: false as const,

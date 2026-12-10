@@ -1,0 +1,396 @@
+/* Fixed, restrained professional theme for ISO Audit Assistant. */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-elevated: #f9fafb;
+  --topbar-bg: #ffffff;
+  --text: #202939;
+  --text-secondary: #475467;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --line-subtle: #eef0f3;
+  --accent: #355f8a;
+  --accent-hover: #294d72;
+  --accent-dark: #294d72;
+  --accent-soft: #eef3f8;
+  --accent-text: #355f8a;
+  --accent-border: #d5e0eb;
+  --on-accent: #ffffff;
+  --navy: #ffffff;
+  --sidebar: 236px;
+  --sidebar-text: #475467;
+  --teal: #355f8a;
+  --nav-active: #eef3f8;
+  --green: #16805d;
+  --grn: #16805d;
+  --grns: #edf7f2;
+  --amber: #a86412;
+  --amb: #a86412;
+  --ambs: #fbf4e9;
+  --red: #b54745;
+  --reds: #fbefee;
+  --blue: #355f8a;
+  --blu: #355f8a;
+  --blus: #eef3f8;
+  --card: #ffffff;
+  --tx: #202939;
+  --mu: #667085;
+  --bd: #e4e7ec;
+  --ac: #355f8a;
+  --badge-success-bg: #edf7f2;
+  --badge-success-text: #16805d;
+  --badge-warning-bg: #fbf4e9;
+  --badge-warning-text: #a86412;
+  --badge-danger-bg: #fbefee;
+  --badge-danger-text: #b54745;
+  --badge-info-bg: #eef3f8;
+  --badge-info-text: #355f8a;
+  --info-bg: #f8fafc;
+  --info-border: #e4e7ec;
+  --info-text: #475467;
+  --diff-removed-bg: #fbefee;
+  --diff-removed-border: #efd1cf;
+  --diff-removed-text: #9d3d3b;
+  --diff-added-bg: #eef3f8;
+  --diff-added-border: #d5e0eb;
+  --diff-added-text: #355f8a;
+  --card-highlight: none;
+  --shadow-card: 0 1px 2px rgba(16,24,40,.035);
+  --shadow-modal: 0 12px 32px rgba(16,24,40,.12);
+}
+html, body, #root, .app-shell, .main, .content, .route-enter {
+  background: var(--bg) !important;
+  color: var(--text);
+}
+body, input, select, textarea, button {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body { font-size: 14px; }
+.sidebar {
+  background: #fff !important;
+  color: #475467 !important;
+  border-right: 1px solid #e4e7ec !important;
+  box-shadow: none !important;
+}
+.sidebar .brand, .sidebar .brand-audit, .sidebar .brand-muted,
+.sidebar .profile-name, .sidebar .profile-info b { color: #202939 !important; }
+.sidebar .brand-mark {
+  color: #355f8a !important;
+  background: #eef3f8 !important;
+  border: 1px solid #d5e0eb !important;
+}
+.sidebar .nav-link {
+  color: #475467 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.sidebar .nav-link svg { color: #667085 !important; }
+.sidebar .nav-link:hover:not(.active) {
+  color: #202939 !important;
+  background: #f7f8fa !important;
+  border-color: transparent !important;
+}
+.sidebar .nav-link:hover:not(.active) svg { color: #355f8a !important; }
+.sidebar .nav-link.active {
+  color: #294d72 !important;
+  background: #eef3f8 !important;
+  border: 1px solid #e1e9f1 !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+.sidebar .nav-link.active svg { color: #355f8a !important; }
+.sidebar .security-note {
+  color: #475467 !important;
+  background: #f8fafc !important;
+  border-color: #e4e7ec !important;
+}
+.sidebar .profile { border-top-color: #e4e7ec !important; }
+.sidebar .profile-info small, .sidebar .profile-role { color: #667085 !important; }
+.sidebar .logout-button, .sidebar .logout-button svg { color: #667085 !important; stroke: #667085 !important; }
+.sidebar .logout-button:hover { background: #f2f4f7 !important; }
+.topbar {
+  background: #fff !important;
+  color: #202939 !important;
+  border-bottom: 1px solid #e4e7ec !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.card, .welcome-strip, .chat-card, .chat-header, .chat-messages, .chat-input,
+.progress-panel, .version-panel, .empty-state, .modal, .modal-content, .panel,
+.task-card, .recent-card, .service-card, .settings-card, .stat-card,
+.context-card, .conversation-context, .organisation-card, .organization-card {
+  background: #fff !important;
+  color: #202939 !important;
+  border: 1px solid #e4e7ec !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,.035) !important;
+}
+.page-title h1, .page-title h2, .card h1, .card h2, .card h3,
+.section-heading h2, .welcome-strip h2, .stat-value, .topbar-label { color: #202939 !important; }
+.page-title p, .muted, .helper-text, .field-hint, .crumb { color: #667085 !important; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, textarea {
+  color: #344054 !important;
+  background: #fff !important;
+  border: 1px solid #d0d5dd !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+select option { color: #344054; background: #fff; }
+input::placeholder, textarea::placeholder { color: #98a2b3 !important; opacity: 1; }
+input:focus, select:focus, textarea:focus {
+  border-color: #829bb5 !important;
+  box-shadow: 0 0 0 2px rgba(53,95,138,.10) !important;
+  outline: none !important;
+}
+.btn {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  font-weight: 600;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
+}
+.btn.primary {
+  color: #fff !important;
+  background: #355f8a !important;
+  border-color: #355f8a !important;
+}
+.btn.primary:hover:not(:disabled) { background: #294d72 !important; border-color: #294d72 !important; }
+.btn.secondary, .btn:not(.primary) {
+  color: #344054 !important;
+  background: #fff !important;
+  border-color: #d0d5dd !important;
+}
+.btn.secondary:hover:not(:disabled), .btn:not(.primary):hover:not(:disabled) { background: #f8fafc !important; }
+.badge {
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  animation: none !important;
+}
+.welcome-strip { border-color: #e4e7ec !important; }
+.eyebrow, .stat-icon, .text-link { color: #355f8a !important; }
+.tabs button.selected { color: #294d72 !important; background: #eef3f8 !important; border-color: #d5e0eb !important; }
+.dropzone { color: #475467 !important; background: #fafbfc !important; border-color: #cfd6df !important; }
+.dropzone:hover { background: #f4f6f8 !important; border-color: #829bb5 !important; }
+table th { color: #667085 !important; }
+table td { color: #475467 !important; }
+table tbody tr:hover { background: #f8fafc !important; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid #829bb5 !important;
+  outline-offset: 2px;
+}
+*, *::before, *::after {
+  animation-duration: 0s !important;
+  transition-duration: .12s !important;
+}
+
+
+/* Consistent button contrast in every interaction state.
+   This intentionally overrides legacy module-level hover rules. */
+button,
+button.btn,
+a.btn,
+.btn,
+.btn-primary,
+.btn-secondary,
+.primary-button,
+.secondary-button,
+.action-primary,
+.action-secondary,
+.settings-action-button {
+  color: #344054 !important;
+  text-shadow: none !important;
+  opacity: 1;
+}
+button *,
+button.btn *,
+a.btn *,
+.btn *,
+.btn-primary *,
+.btn-secondary * {
+  color: inherit !important;
+}
+button svg,
+button.btn svg,
+a.btn svg,
+.btn svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+button:hover:not(:disabled),
+button:focus:not(:disabled),
+button:focus-visible:not(:disabled),
+button:active:not(:disabled),
+button.btn:hover:not(:disabled),
+a.btn:hover,
+.btn:hover:not(:disabled),
+.btn:focus:not(:disabled),
+.btn:focus-visible:not(:disabled),
+.btn:active:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.primary-button:hover:not(:disabled),
+.secondary-button:hover:not(:disabled),
+.action-primary:hover:not(:disabled),
+.action-secondary:hover:not(:disabled),
+.settings-action-button:hover {
+  color: #243b53 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+button:hover:not(:disabled) *,
+button:focus:not(:disabled) *,
+button:focus-visible:not(:disabled) *,
+button:active:not(:disabled) *,
+.btn:hover:not(:disabled) *,
+.btn:focus:not(:disabled) *,
+.btn:focus-visible:not(:disabled) *,
+.btn:active:not(:disabled) * {
+  color: inherit !important;
+}
+button.btn.primary,
+.btn.primary,
+.btn-primary,
+.primary-button,
+.action-primary,
+button[type="submit"] {
+  color: #ffffff !important;
+  background: #355f8a !important;
+  border-color: #355f8a !important;
+}
+button.btn.primary *,
+.btn.primary *,
+.btn-primary *,
+.primary-button *,
+.action-primary *,
+button[type="submit"] * {
+  color: #ffffff !important;
+}
+button.btn.primary:hover:not(:disabled),
+.btn.primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.primary-button:hover:not(:disabled),
+.action-primary:hover:not(:disabled),
+button[type="submit"]:hover:not(:disabled) {
+  color: #ffffff !important;
+  background: #294d72 !important;
+  border-color: #294d72 !important;
+}
+button.btn.primary:hover:not(:disabled) *,
+.btn.primary:hover:not(:disabled) *,
+.btn-primary:hover:not(:disabled) *,
+.primary-button:hover:not(:disabled) *,
+.action-primary:hover:not(:disabled) *,
+button[type="submit"]:hover:not(:disabled) * {
+  color: #ffffff !important;
+}
+button.btn.secondary,
+.btn.secondary,
+.btn-secondary,
+.secondary-button,
+.action-secondary,
+button:not(.primary):not([type="submit"]) {
+  color: #344054 !important;
+  background: #ffffff !important;
+  border-color: #d0d5dd !important;
+}
+button.btn.secondary *,
+.btn.secondary *,
+.btn-secondary *,
+.secondary-button *,
+.action-secondary * {
+  color: #344054 !important;
+}
+button.btn.secondary:hover:not(:disabled),
+.btn.secondary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.secondary-button:hover:not(:disabled),
+.action-secondary:hover:not(:disabled),
+button:not(.primary):not([type="submit"]):hover:not(:disabled) {
+  color: #243b53 !important;
+  background: #f2f4f7 !important;
+  border-color: #98a2b3 !important;
+}
+button.btn.secondary:hover:not(:disabled) *,
+.btn.secondary:hover:not(:disabled) *,
+.btn-secondary:hover:not(:disabled) *,
+.secondary-button:hover:not(:disabled) *,
+.action-secondary:hover:not(:disabled) *,
+button:not(.primary):not([type="submit"]):hover:not(:disabled) * {
+  color: #243b53 !important;
+}
+button:disabled,
+.btn:disabled,
+a.btn[aria-disabled="true"] {
+  color: #98a2b3 !important;
+  opacity: .55 !important;
+  cursor: not-allowed !important;
+}
+button.icon-button,
+.icon-button {
+  color: #475467 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+button.icon-button:hover:not(:disabled),
+.icon-button:hover {
+  color: #243b53 !important;
+  background: #f2f4f7 !important;
+  border-color: #e4e7ec !important;
+}
+
+
+/* Fix small status/count badges and modal action buttons. */
+.board-column-head .badge,
+.board-column-head .badge:not(.success):not(.warning):not(.danger):not(.info) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 24px !important;
+  min-height: 22px !important;
+  padding: 2px 7px !important;
+  color: #344054 !important;
+  background: #f2f4f7 !important;
+  border: 1px solid #d0d5dd !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  opacity: 1 !important;
+}
+.version-panel .actions button.btn.secondary,
+.version-panel .actions button.btn.secondary *,
+[role="dialog"] .actions button.btn.secondary,
+[role="dialog"] .actions button.btn.secondary * {
+  color: #344054 !important;
+  background: #ffffff !important;
+  border: 1px solid #cfd6df !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #344054 !important;
+}
+.version-panel .actions button.btn.secondary:hover:not(:disabled),
+[role="dialog"] .actions button.btn.secondary:hover:not(:disabled) {
+  color: #243b53 !important;
+  background: #f2f4f7 !important;
+  border-color: #98a2b3 !important;
+}
+.version-panel .actions button.btn.primary,
+[role="dialog"] .actions button.btn.primary {
+  color: #ffffff !important;
+  background: #355f8a !important;
+  border-color: #355f8a !important;
+}
+.version-panel .actions button.btn.primary *,
+[role="dialog"] .actions button.btn.primary * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.board-column {
+  background: #f8fafc !important;
+  border-color: #e4e7ec !important;
+}
